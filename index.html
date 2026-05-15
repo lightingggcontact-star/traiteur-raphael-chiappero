@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Raphaël Chiappero — Traiteur & Cuisine charcutière · Aix-en-Provence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          marine: "#1a2a5e",
+          marineDeep: "#131f47",
+          ivory: "#faf8f3",
+          ivoryDim: "#f1ede2",
+          gold: "#c9a961",
+          goldSoft: "#d8bf85",
+          ink: "#1a1a1a",
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', "serif"],
+          sans: ['"Inter"', "system-ui", "sans-serif"],
+        },
+        letterSpacing: {
+          wider2: "0.14em",
+          wider3: "0.22em",
+        },
+        borderRadius: { sm: "2px", DEFAULT: "3px", md: "4px" },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: #faf8f3; color: #1a1a1a; }
+  .font-serif { font-family: "Cormorant Garamond", serif; }
+  .wordmark { font-family: "Cormorant Garamond", serif; font-weight: 500; letter-spacing: 0.22em; }
+  .eyebrow { font-family: "Inter", sans-serif; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; font-size: 11px; }
+  .gold-rule { height: 1px; background: #c9a961; opacity: 0.55; }
+  .gold-rule-hair { height: 1px; background: #c9a961; opacity: 0.35; }
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 900ms cubic-bezier(.2,.7,.2,1), transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .fade-up.is-in { opacity: 1; transform: none; }
+  .placeholder-bg {
+    background-color: #ece6d6;
+    background-image: repeating-linear-gradient(135deg, rgba(26,42,94,0.05) 0 1px, transparent 1px 14px), repeating-linear-gradient(45deg, rgba(201,169,97,0.07) 0 1px, transparent 1px 18px);
+  }
+  .placeholder-dark {
+    background-color: #1a2a5e;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 16px);
+  }
+  .placeholder-label { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; letter-spacing: 0.06em; color: rgba(26,42,94,0.6); }
+  /* Custom CTA cursor */
+  .cta-cursor { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" fill="none" stroke="%23c9a961" stroke-width="1.2"/><circle cx="11" cy="11" r="1.6" fill="%23c9a961"/></svg>') 11 11, pointer; }
+  /* Hover zoom */
+  .hover-zoom { overflow: hidden; }
+  .hover-zoom > * { transition: transform 1200ms cubic-bezier(.2,.7,.2,1); }
+  .hover-zoom:hover > * { transform: scale(1.04); }
+  /* Buttons */
+  .btn-outline-marine { border: 1px solid #1a2a5e; color: #1a2a5e; padding: 12px 22px; transition: all 240ms ease; letter-spacing: 0.14em; font-size: 11px; text-transform: uppercase; font-weight: 500; }
+  .btn-outline-marine:hover { background: #1a2a5e; color: #faf8f3; border-color: #1a2a5e; }
+  .btn-solid-marine { background: #1a2a5e; color: #faf8f3; padding: 12px 22px; transition: all 240ms ease; letter-spacing: 0.14em; font-size: 11px; text-transform: uppercase; font-weight: 500; border: 1px solid #1a2a5e; }
+  .btn-solid-marine:hover { background: #c9a961; border-color: #c9a961; color: #1a2a5e; }
+  .btn-outline-ivory { border: 1px solid #faf8f3; color: #faf8f3; padding: 12px 22px; transition: all 240ms ease; letter-spacing: 0.14em; font-size: 11px; text-transform: uppercase; font-weight: 500; }
+  .btn-outline-ivory:hover { background: #c9a961; border-color: #c9a961; color: #1a2a5e; }
+  /* Story rings */
+  .story-ring { padding: 2px; border: 2px solid #c9a961; border-radius: 999px; transition: transform 240ms ease; }
+  .story-ring:hover { transform: scale(1.04); }
+  /* Hide scrollbar on stories rail */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  /* Modal */
+  body.modal-open { overflow: hidden; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="src/shared.jsx"></script>
+  <script type="text/babel" src="src/header-hero.jsx"></script>
+  <script type="text/babel" src="src/about-services.jsx"></script>
+  <script type="text/babel" src="src/gallery-stories.jsx"></script>
+  <script type="text/babel" src="src/locations-instagram.jsx"></script>
+  <script type="text/babel" src="src/footer-contact.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
